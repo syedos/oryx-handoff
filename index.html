@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oryx Handoff — Agenda</title>
+<style>
+  :root{
+    --sand:#f1ebde; --paper:#fffdf8; --ink:#1c211b; --muted:#6f7568;
+    --line:#e2dccc; --green:#2ea043; --green-soft:#e7f4e9; --orange:#e0762e;
+    --shadow:0 1px 2px rgba(28,33,27,.05),0 6px 20px rgba(28,33,27,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--sand);color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:80px;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 18px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(241,235,222,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .head-in{max-width:780px;margin:0 auto;padding:16px 18px 12px}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:700}
+  h1{margin:4px 0 2px;font-size:22px;letter-spacing:-.01em}
+  .sub{font-size:13px;color:var(--muted)}
+  .barwrap{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .bar{flex:1;height:8px;background:#e2dccc;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#3fbf58);border-radius:99px;transition:width .35s ease}
+  .count{font-size:13px;font-weight:700;color:var(--ink);min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
+
+  main{padding-top:18px}
+  .sec{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+  .sec-head{display:flex;align-items:baseline;gap:10px;padding:14px 16px 6px}
+  .sec-num{font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:6px;padding:2px 7px;letter-spacing:.02em}
+  .sec-title{font-size:16px;font-weight:700;flex:1}
+  .sec-time{font-size:11px;font-weight:700;color:var(--orange);background:#fbeede;border-radius:99px;padding:3px 9px;white-space:nowrap}
+  .sec-note{font-size:12.5px;color:var(--muted);font-style:italic;padding:0 16px 4px}
+
+  ul{list-style:none;margin:6px 0 10px;padding:0}
+  li.item{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;cursor:pointer;border-top:1px solid #f1ecde;-webkit-tap-highlight-color:transparent;transition:background .12s}
+  li.item:hover{background:#fbf8f0}
+  li.item:first-of-type{border-top:0}
+  .box{flex:none;width:22px;height:22px;border:2px solid #cfc8b6;border-radius:6px;margin-top:1px;display:grid;place-items:center;transition:all .15s}
+  .box svg{width:13px;height:13px;opacity:0;transform:scale(.5);transition:all .15s}
+  .txt{flex:1}
+  .t{font-size:15px}
+  .n{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .stamp{flex:none;font-size:11px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;opacity:0;white-space:nowrap;margin-top:3px}
+
+  li.done .box{background:var(--green);border-color:var(--green)}
+  li.done .box svg{opacity:1;transform:scale(1)}
+  li.done .t{color:var(--muted);text-decoration:line-through;text-decoration-color:#c7cdbf}
+  li.done .stamp{opacity:1}
+  li.done{background:var(--green-soft)}
+  li.done:hover{background:#dcefe0}
+
+  footer{position:fixed;bottom:0;left:0;right:0;background:rgba(255,253,248,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .foot-in{max-width:780px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .ribbon{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .ribbon b{color:var(--ink)}
+  button.reset{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+  button.reset:hover{color:var(--ink);border-color:#cfc8b6}
+  @media print{header,footer{position:static}li.item{cursor:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="eyebrow">Confidential · 60 min</div>
+    <h1>Oryx Robotics — Handoff Meeting</h1>
+    <div class="sub">Ali Ahmed → Mohammad Asif · live agenda &amp; checklist</div>
+    <div class="barwrap"><div class="bar"><i id="fill"></i></div><div class="count" id="count">0 / 0</div></div>
+  </div>
+</header>
+
+<main><div class="wrap" id="agenda"></div></main>
+
+<footer><div class="foot-in">
+  <span class="ribbon">Oryx handoff · <b>paid in full</b> · ownership per §4</span>
+  <button class="reset" id="reset">Reset</button>
+</div></footer>
+
+<script>
+const AGENDA = [
+  { n:"0", title:"Before we start", time:"2 min", items:[
+    { id:"s0a", t:"Confirm 1 hour is blocked; screen-share ready" },
+    { id:"s0b", t:"Payment received in full", n:"Triggers ownership transfer — Engagement §4" },
+  ]},
+  { n:"1", title:"Deliverables received — quick confirm", time:"5 min", items:[
+    { id:"s1a", t:"Strategic Audit portal + competitive audit", n:"(a) review of company materials" },
+    { id:"s1b", t:"Go-to-market strategy", n:"(b) plan · GTM · routine · sites" },
+    { id:"s1c", t:"Investor memo — written + gated site" },
+    { id:"s1d", t:"Pitch deck v4", n:"(c) — v3 superseded" },
+    { id:"s1e", t:"Business model + legal templates", n:"(d) — counsel review before use" },
+    { id:"s1f", t:"Architecture & roadmap", n:"(e) codebase review" },
+    { id:"s1g", t:"Brand & rebrand package", n:"Islah → Oryx" },
+  ]},
+  { n:"2", title:"Live handoff — GitHub + infra", time:"15 min", items:[
+    { id:"s2a", t:"Transfer oryxrobotics org ownership to Asif", n:"Add as Owner → he accepts" },
+    { id:"s2b", t:"Verify Asif has admin on all 4 repos", n:"oryx · oryx-web · oryx-memo · oryx-portal" },
+    { id:"s2c", t:"Set up Render under Asif's account", n:"Connect repos, recreate 3 static services (live) — or hand to his team" },
+    { id:"s2d", t:"Confirm all 3 sites live on Asif's Render" },
+    { id:"s2e", t:"Remove the 3 Oryx services from your Render" },
+    { id:"s2f", t:"Hand over the 2 gate passwords (portal + memo)", n:"Secure channel — never email/git" },
+    { id:"s2g", t:"Domains — Asif to buy oryx.bot + oryxrobotics.com", n:"Point DNS post-meeting" },
+    { id:"s2h", t:"Fix oryx-memo autoDeploy on reconnect", n:"Currently manual-trigger only" },
+  ]},
+  { n:"3", title:"Strategy Audit — confirm & lock", time:"15 min", note:"He said “agree with all” over email — pressure-test each one to surface the real view.", items:[
+    { id:"s3a", t:"Positioning — the autonomy layer", n:"Not a hardware co, not a foundation-model lab" },
+    { id:"s3b", t:"Name & brand — Oryx Robotics", n:"ORYX-01 model · Islah AI = the mind" },
+    { id:"s3c", t:"Tagline / one-liner" },
+    { id:"s3d", t:"Hardware path", n:"G1 now → IP66 DR02 (2027) → Ex-certified partners (2028+)" },
+    { id:"s3e", t:"Business model — annual turnkey", n:"$40K indoor / $60K all-weather · finance partner owns the robot" },
+    { id:"s3f", t:"Pricing → per-robot software license at scale" },
+    { id:"s3g", t:"GO AI Hub — lead channel & moat" },
+    { id:"s3h", t:"Raise — $1M on a $5M-cap SAFE" },
+    { id:"s3i", t:"Capture anything he wants to change / open questions" },
+  ]},
+  { n:"4", title:"Investor memo", time:"5 min", items:[
+    { id:"s4a", t:"Walk the 16-section memo; confirm narrative + numbers" },
+  ]},
+  { n:"5", title:"Pitch deck", time:"5 min", items:[
+    { id:"s5a", t:"Walk deck v4; confirm positioning carries through" },
+  ]},
+  { n:"6", title:"Level up the startup", time:"10 min", note:"From the email — advise / set up.", items:[
+    { id:"s6a", t:"Mercury business banking", n:"Free; perks comparable to VC-backed" },
+    { id:"s6b", t:"After Mercury, apply for higher-tier credits", n:"OpenRouter $1k · AWS · Microsoft · Google" },
+    { id:"s6c", t:"NVIDIA Inception GPU credits", n:"Lambda ~$7,500 · Nebius/others (Nebius may reject as too early)" },
+    { id:"s6d", t:"Frontend hosting (Vercel/Render)", n:"Walkthrough if not set up" },
+    { id:"s6e", t:"Review backend, database & fleet-management plan", n:"Go over options" },
+    { id:"s6f", t:"AI orchestration — multi-agent loops", n:"On AWS Bedrock credits; offer setup (10–20x output)" },
+  ]},
+  { n:"7", title:"Fundraising strategy", time:"5 min", note:"After the handoff.", items:[
+    { id:"s7a", t:"Run through the raise plan; outline next steps to push the round" },
+  ]},
+  { n:"8", title:"Close", time:"2 min", items:[
+    { id:"s8a", t:"Confirm ownership transferred (§4); you retain no copies/access (§5)" },
+    { id:"s8b", t:"Engagement concluded; agree any follow-up availability" },
+  ]},
+];
+
+const KEY = "oryx-handoff-v1";
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ state = {}; }
+
+const root = document.getElementById("agenda");
+const fill = document.getElementById("fill");
+const count = document.getElementById("count");
+let total = 0;
+
+function fmt(iso){ try { return new Date(iso).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); } catch(e){ return ""; } }
+
+function progress(){
+  let done = 0;
+  for (const k in state) if (state[k]) done++;
+  count.textContent = done + " / " + total;
+  fill.style.width = total ? (done/total*100) + "%" : "0%";
+}
+
+AGENDA.forEach(sec => {
+  const el = document.createElement("section");
+  el.className = "sec";
+  let h = '<div class="sec-head"><span class="sec-num">'+sec.n+'</span><span class="sec-title">'+sec.title+'</span><span class="sec-time">'+sec.time+'</span></div>';
+  if (sec.note) h += '<div class="sec-note">'+sec.note+'</div>';
+  h += '<ul>';
+  sec.items.forEach(it => {
+    total++;
+    const done = !!state[it.id];
+    h += '<li class="item'+(done?' done':'')+'" data-id="'+it.id+'">'
+       + '<span class="box">'+CHECK+'</span>'
+       + '<span class="txt"><span class="t">'+it.t+'</span>'+(it.n?'<span class="n">'+it.n+'</span>':'')+'</span>'
+       + '<span class="stamp" data-stamp="'+it.id+'">'+(done?'✓ '+fmt(state[it.id]):'')+'</span>'
+       + '</li>';
+  });
+  h += '</ul>';
+  el.innerHTML = h;
+  root.appendChild(el);
+});
+
+root.addEventListener("click", e => {
+  const li = e.target.closest("li.item");
+  if (!li) return;
+  const id = li.dataset.id;
+  if (state[id]) { delete state[id]; li.classList.remove("done"); li.querySelector(".stamp").textContent = ""; }
+  else { const now = new Date().toISOString(); state[id] = now; li.classList.add("done"); li.querySelector(".stamp").textContent = "✓ " + fmt(now); }
+  localStorage.setItem(KEY, JSON.stringify(state));
+  progress();
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("Clear all check-offs?")) return;
+  state = {}; localStorage.removeItem(KEY);
+  document.querySelectorAll("li.item.done").forEach(li => { li.classList.remove("done"); li.querySelector(".stamp").textContent = ""; });
+  progress();
+});
+
+progress();
+</script>
+</body>
+</html>
