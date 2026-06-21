@@ -143,8 +143,10 @@ const AGENDA = [
 
 const KEY = "oryx-handoff-v1";
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
-let state = {};
-try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ state = {}; }
+const DEFAULTS = ["s0a","s0b"];   // checked-green by default for first-time viewers (facts: time blocked + paid)
+let state = null;
+try { state = JSON.parse(localStorage.getItem(KEY)); } catch(e){ state = null; }
+if (state === null) { state = {}; DEFAULTS.forEach(id => state[id] = "preset"); localStorage.setItem(KEY, JSON.stringify(state)); }
 
 const root = document.getElementById("agenda");
 const fill = document.getElementById("fill");
@@ -152,6 +154,7 @@ const count = document.getElementById("count");
 let total = 0;
 
 function fmt(iso){ try { return new Date(iso).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); } catch(e){ return ""; } }
+function stampLabel(v){ return !v ? "" : (v === "preset" ? "✓" : "✓ " + fmt(v)); }
 
 function progress(){
   let done = 0;
@@ -172,7 +175,7 @@ AGENDA.forEach(sec => {
     h += '<li class="item'+(done?' done':'')+'" data-id="'+it.id+'">'
        + '<span class="box">'+CHECK+'</span>'
        + '<span class="txt"><span class="t">'+it.t+'</span>'+(it.n?'<span class="n">'+it.n+'</span>':'')+'</span>'
-       + '<span class="stamp" data-stamp="'+it.id+'">'+(done?'✓ '+fmt(state[it.id]):'')+'</span>'
+       + '<span class="stamp" data-stamp="'+it.id+'">'+stampLabel(state[it.id])+'</span>'
        + '</li>';
   });
   h += '</ul>';
@@ -185,15 +188,19 @@ root.addEventListener("click", e => {
   if (!li) return;
   const id = li.dataset.id;
   if (state[id]) { delete state[id]; li.classList.remove("done"); li.querySelector(".stamp").textContent = ""; }
-  else { const now = new Date().toISOString(); state[id] = now; li.classList.add("done"); li.querySelector(".stamp").textContent = "✓ " + fmt(now); }
+  else { const now = new Date().toISOString(); state[id] = now; li.classList.add("done"); li.querySelector(".stamp").textContent = stampLabel(now); }
   localStorage.setItem(KEY, JSON.stringify(state));
   progress();
 });
 
 document.getElementById("reset").addEventListener("click", () => {
   if (!confirm("Clear all check-offs?")) return;
-  state = {}; localStorage.removeItem(KEY);
-  document.querySelectorAll("li.item.done").forEach(li => { li.classList.remove("done"); li.querySelector(".stamp").textContent = ""; });
+  state = {}; DEFAULTS.forEach(id => state[id] = "preset"); localStorage.setItem(KEY, JSON.stringify(state));
+  document.querySelectorAll("li.item").forEach(li => {
+    const on = !!state[li.dataset.id];
+    li.classList.toggle("done", on);
+    li.querySelector(".stamp").textContent = stampLabel(state[li.dataset.id]);
+  });
   progress();
 });
 
