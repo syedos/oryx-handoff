@@ -39,38 +39,33 @@
   .sec-note{font-size:12.5px;color:var(--muted);font-style:italic;padding:0 16px 4px}
 
   ul{list-style:none;margin:6px 0 10px;padding:0}
-  li.item{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;cursor:pointer;border-top:1px solid #f1ecde;-webkit-tap-highlight-color:transparent;transition:background .12s}
-  li.item:hover{background:#fbf8f0}
+  li.item{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;cursor:default;border-top:1px solid #f1ecde;-webkit-tap-highlight-color:transparent}
   li.item:first-of-type{border-top:0}
-  .box{flex:none;width:22px;height:22px;border:2px solid #cfc8b6;border-radius:6px;margin-top:1px;display:grid;place-items:center;transition:all .15s}
-  .box svg{width:13px;height:13px;opacity:0;transform:scale(.5);transition:all .15s}
+  .box{flex:none;width:22px;height:22px;border:2px solid #cfc8b6;border-radius:6px;margin-top:1px;display:grid;place-items:center}
+  .box svg{width:13px;height:13px}
   .txt{flex:1}
   .t{font-size:15px}
   .n{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
-  .stamp{flex:none;font-size:11px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;opacity:0;white-space:nowrap;margin-top:3px}
+  .stamp{flex:none;font-size:11px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:3px}
 
   li.done .box{background:var(--green);border-color:var(--green)}
-  li.done .box svg{opacity:1;transform:scale(1)}
   li.done .t{color:var(--muted);text-decoration:line-through;text-decoration-color:#c7cdbf}
-  li.done .stamp{opacity:1}
   li.done{background:var(--green-soft)}
-  li.done:hover{background:#dcefe0}
 
   footer{position:fixed;bottom:0;left:0;right:0;background:rgba(255,253,248,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
   .foot-in{max-width:780px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .ribbon{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .ribbon b{color:var(--ink)}
-  button.reset{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
-  button.reset:hover{color:var(--ink);border-color:#cfc8b6}
-  @media print{header,footer{position:static}li.item{cursor:auto}}
+  .done-tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:800}
+  @media print{header,footer{position:static}}
 </style>
 </head>
 <body>
 <header>
   <div class="head-in">
-    <div class="eyebrow">Confidential · 60 min</div>
+    <div class="eyebrow">Confidential · Handoff complete</div>
     <h1>Oryx Robotics — Handoff Meeting</h1>
-    <div class="sub">Ali Ahmed → Mohammad Asif · live agenda &amp; checklist</div>
+    <div class="sub">Ali Ahmed → Mohammad Asif · deliverables &amp; handoff record</div>
     <div class="barwrap"><div class="bar"><i id="fill"></i></div><div class="count" id="count">0 / 0</div></div>
   </div>
 </header>
@@ -79,7 +74,7 @@
 
 <footer><div class="foot-in">
   <span class="ribbon">Oryx handoff · <b>paid in full</b> · ownership per §4</span>
-  <button class="reset" id="reset">Reset</button>
+  <span class="done-tag">All delivered ✓</span>
 </div></footer>
 
 <script>
@@ -92,20 +87,20 @@ const AGENDA = [
     { id:"s1a", t:"Strategic Audit portal + competitive audit", n:"(a) review of company materials" },
     { id:"s1b", t:"Go-to-market strategy", n:"(b) plan · GTM · routine · sites" },
     { id:"s1c", t:"Investor memo — written + gated site" },
-    { id:"s1d", t:"Pitch deck v4", n:"(c) — v3 superseded" },
+    { id:"s1d", t:"Pitch deck v5", n:"(c) — latest; v3/v4 superseded" },
     { id:"s1e", t:"Business model + legal templates", n:"(d) — counsel review before use" },
     { id:"s1f", t:"Architecture & roadmap", n:"(e) codebase review" },
     { id:"s1g", t:"Brand & rebrand package", n:"Islah → Oryx" },
   ]},
-  { n:"2", title:"Live handoff — GitHub + infra", time:"15 min", items:[
-    { id:"s2a", t:"Transfer oryxrobotics org ownership to Asif", n:"Add as Owner → he accepts" },
-    { id:"s2b", t:"Verify Asif has admin on all 4 repos", n:"oryx · oryx-web · oryx-memo · oryx-portal" },
-    { id:"s2c", t:"Set up Render under Asif's account", n:"Connect repos, recreate 3 static services (live) — or hand to his team" },
-    { id:"s2d", t:"Confirm all 3 sites live on Asif's Render" },
-    { id:"s2e", t:"Remove the 3 Oryx services from your Render" },
+  { n:"2", title:"Handoff — GitHub + infra", time:"15 min", items:[
+    { id:"s2a", t:"oryxrobotics org — Asif added as Owner", n:"He has accepted" },
+    { id:"s2b", t:"Asif has admin on the org repos", n:"oryx (source, incl. portal/) · oryx-web · oryx-memo" },
+    { id:"s2c", t:"Source handed over — Asif can self-host anytime", n:"Static bundles; deploy on Render / Vercel / Netlify, zero lock-in" },
+    { id:"s2d", t:"Sites stay live on advisor's Render for continuity", n:"Asif self-hosts on his own account whenever he likes" },
+    { id:"s2e", t:"No infra migration — chosen to avoid coordination overhead", n:"Source ownership is the handoff; hosting follows when he's ready" },
     { id:"s2f", t:"Hand over the 2 gate passwords (portal + memo)", n:"Secure channel — never email/git" },
     { id:"s2g", t:"Domains — Asif to buy oryx.bot + oryxrobotics.com", n:"Point DNS post-meeting" },
-    { id:"s2h", t:"Fix oryx-memo autoDeploy on reconnect", n:"Currently manual-trigger only" },
+    { id:"s2h", t:"autoDeploy is manual-trigger on oryx-web + oryx-memo", n:"Reconnecting under his own Render account fixes it" },
   ]},
   { n:"3", title:"Strategy Audit — confirm & lock", time:"15 min", note:"He said “agree with all” over email — pressure-test each one to surface the real view.", items:[
     { id:"s3a", t:"Positioning — the autonomy layer", n:"Not a hardware co, not a foundation-model lab" },
@@ -122,7 +117,7 @@ const AGENDA = [
     { id:"s4a", t:"Walk the 16-section memo; confirm narrative + numbers" },
   ]},
   { n:"5", title:"Pitch deck", time:"5 min", items:[
-    { id:"s5a", t:"Walk deck v4; confirm positioning carries through" },
+    { id:"s5a", t:"Walk deck v5; confirm positioning carries through" },
   ]},
   { n:"6", title:"Level up the startup", time:"10 min", note:"From the email — advise / set up.", items:[
     { id:"s6a", t:"Mercury business banking", n:"Free; perks comparable to VC-backed" },
@@ -141,28 +136,14 @@ const AGENDA = [
   ]},
 ];
 
-const KEY = "oryx-handoff-v1";
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
-const DEFAULTS = ["s0a","s0b"];   // checked-green by default for first-time viewers (facts: time blocked + paid)
-let state = null;
-try { state = JSON.parse(localStorage.getItem(KEY)); } catch(e){ state = null; }
-if (state === null) { state = {}; DEFAULTS.forEach(id => state[id] = "preset"); localStorage.setItem(KEY, JSON.stringify(state)); }
 
 const root = document.getElementById("agenda");
 const fill = document.getElementById("fill");
 const count = document.getElementById("count");
 let total = 0;
 
-function fmt(iso){ try { return new Date(iso).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); } catch(e){ return ""; } }
-function stampLabel(v){ return !v ? "" : (v === "preset" ? "✓" : "✓ " + fmt(v)); }
-
-function progress(){
-  let done = 0;
-  for (const k in state) if (state[k]) done++;
-  count.textContent = done + " / " + total;
-  fill.style.width = total ? (done/total*100) + "%" : "0%";
-}
-
+// All items are delivered — render every item ticked and locked (no toggling).
 AGENDA.forEach(sec => {
   const el = document.createElement("section");
   el.className = "sec";
@@ -171,11 +152,10 @@ AGENDA.forEach(sec => {
   h += '<ul>';
   sec.items.forEach(it => {
     total++;
-    const done = !!state[it.id];
-    h += '<li class="item'+(done?' done':'')+'" data-id="'+it.id+'">'
+    h += '<li class="item done" data-id="'+it.id+'">'
        + '<span class="box">'+CHECK+'</span>'
        + '<span class="txt"><span class="t">'+it.t+'</span>'+(it.n?'<span class="n">'+it.n+'</span>':'')+'</span>'
-       + '<span class="stamp" data-stamp="'+it.id+'">'+stampLabel(state[it.id])+'</span>'
+       + '<span class="stamp">✓</span>'
        + '</li>';
   });
   h += '</ul>';
@@ -183,28 +163,8 @@ AGENDA.forEach(sec => {
   root.appendChild(el);
 });
 
-root.addEventListener("click", e => {
-  const li = e.target.closest("li.item");
-  if (!li) return;
-  const id = li.dataset.id;
-  if (state[id]) { delete state[id]; li.classList.remove("done"); li.querySelector(".stamp").textContent = ""; }
-  else { const now = new Date().toISOString(); state[id] = now; li.classList.add("done"); li.querySelector(".stamp").textContent = stampLabel(now); }
-  localStorage.setItem(KEY, JSON.stringify(state));
-  progress();
-});
-
-document.getElementById("reset").addEventListener("click", () => {
-  if (!confirm("Clear all check-offs?")) return;
-  state = {}; DEFAULTS.forEach(id => state[id] = "preset"); localStorage.setItem(KEY, JSON.stringify(state));
-  document.querySelectorAll("li.item").forEach(li => {
-    const on = !!state[li.dataset.id];
-    li.classList.toggle("done", on);
-    li.querySelector(".stamp").textContent = stampLabel(state[li.dataset.id]);
-  });
-  progress();
-});
-
-progress();
+count.textContent = total + " / " + total;
+fill.style.width = "100%";
 </script>
 </body>
 </html>
